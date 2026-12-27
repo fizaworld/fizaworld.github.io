@@ -1499,5 +1499,19 @@ if(window.ResizeObserver){let fh=fsky.clientHeight;new ResizeObserver(()=>{if(Ma
 
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+/* visit ping: one email per visit to the site owner; open the site once with ?me to stop pings from your own device */
+(()=>{try{
+ const q=new URLSearchParams(location.search);
+ if(q.has('me')){localStorage.setItem('fz-me','1');history.replaceState(null,'',location.pathname);return}
+ if(q.has('notme')){localStorage.removeItem('fz-me');return}
+ if(localStorage.getItem('fz-me')||sessionStorage.getItem('fz-pinged')||!/^https?:$/.test(location.protocol)||/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname))return;
+ sessionStorage.setItem('fz-pinged','1');
+ const dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'phone':'computer';
+ const when=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'});
+ fetch('https://formsubmit.co/ajax/shczeeshan@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:'fizaworld.github.io was opened',site:location.host,opened:when+' (IST)',device:dev,_template:'box',_captcha:'false'})}).catch(()=>{});
+}catch(e){}})();
+</script>
 </body>
 </html>
